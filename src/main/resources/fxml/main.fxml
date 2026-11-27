@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jobpilotai.controller.MainController"
+            fx:id="rootPane"
+            styleClass="root-pane"
+            minWidth="1280" minHeight="720"
+            prefWidth="1440" prefHeight="900">
+
+    <!-- ═══════════════════════════  TITLE BAR  ══════════════════════════════ -->
+    <top>
+        <HBox fx:id="titleBar" styleClass="title-bar" alignment="CENTER_RIGHT"
+              onMousePressed="#onTitleBarPressed" onMouseDragged="#onTitleBarDragged"
+              style="-fx-background-color: #0F172A; -fx-padding: 8 12; -fx-cursor: hand;">
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="8">
+                <Button text="—" styleClass="window-btn" onAction="#onMinimize"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                <Button text="☐" styleClass="window-btn" onAction="#onMaximize"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                <Button text="✕" styleClass="window-btn, window-btn-close" onAction="#onClose"
+                        style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-font-size: 14px; -fx-cursor: hand;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ═══════════════════════════  SIDEBAR  ══════════════════════════════ -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="230" minWidth="230" spacing="0">
+
+            <!-- ── Brand / Logo ── -->
+            <VBox styleClass="sidebar-brand" alignment="CENTER" spacing="10"
+                  style="-fx-padding: 28 20 20 20;">
+                <ImageView fitWidth="52" fitHeight="52" preserveRatio="true" smooth="true">
+                    <image><Image url="@../images/icon.png"/></image>
+                </ImageView>
+                <Label text="JobPilotAI" styleClass="brand-name"/>
+                <Label fx:id="versionLabel" text="v2.0.0" styleClass="brand-version"/>
+            </VBox>
+
+            <!-- ── Divider ── -->
+            <Separator styleClass="sidebar-separator"
+                       style="-fx-padding: 0 20; -fx-opacity: 0.4;"/>
+
+            <!-- ── Navigation ── -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                <VBox spacing="3" style="-fx-padding: 16 12 12 12;">
+                    <Button fx:id="navDashboard"    text="📊   Dashboard"    styleClass="nav-btn,nav-btn-active" maxWidth="Infinity" onAction="#onDashboard"/>
+                    <Button fx:id="navAutomation"   text="🤖   Automation"   styleClass="nav-btn" maxWidth="Infinity" onAction="#onAutomation"/>
+                    <Button fx:id="navApplications" text="📋   Applications" styleClass="nav-btn" maxWidth="Infinity" onAction="#onApplications"/>
+                    <Button fx:id="navHistory"      text="📁   History"      styleClass="nav-btn" maxWidth="Infinity" onAction="#onHistory"/>
+                    <!-- AI Analyzer Tab -->
+                    <Button fx:id="navAi"           text="🧠   Parse Resume"   styleClass="nav-btn" maxWidth="Infinity" onAction="#onAi"/>
+                    
+                    <!-- Cover Letter Tab -->
+                    <Button fx:id="navCoverLetter"  text="📝   Cover Letters"  styleClass="nav-btn" maxWidth="Infinity" onAction="#onCoverLetter"/>
+                    
+                    <!-- Company Insights Tab -->
+                    <Button fx:id="navCompany"      text="🏢   Company Insights" styleClass="nav-btn" maxWidth="Infinity" onAction="#onCompany"/>
+                    
+                    <!-- Analytics Tab -->
+                    <Button fx:id="navAnalytics"    text="📈   Analytics"      styleClass="nav-btn" maxWidth="Infinity" onAction="#onAnalytics"/>
+                    
+                    <!-- ── System Navigation ── -->
+                    <Separator styleClass="sidebar-separator" style="-fx-opacity: 0.2; -fx-padding: 5 0 5 0;"/>
+                    <Button fx:id="navDiagnostics"  text="🩺   Diagnostics"    styleClass="nav-btn" maxWidth="Infinity" onAction="#onDiagnostics"/>
+                    <Button fx:id="navLogs"         text="📜   Logs"         styleClass="nav-btn" maxWidth="Infinity" onAction="#onLogs"/>
+                    <Button fx:id="navPlugins"      text="🧩   Plugins"        styleClass="nav-btn" maxWidth="Infinity" onAction="#onPlugins"/>
+                    <Button fx:id="navSettings"     text="⚙   Settings"     styleClass="nav-btn" maxWidth="Infinity" onAction="#onSettings"/>
+                    <Button fx:id="navAbout"        text="ℹ   About"        styleClass="nav-btn" maxWidth="Infinity" onAction="#onAbout"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- ── Footer ── -->
+            <VBox alignment="CENTER" spacing="10" style="-fx-padding: 0 16 20 16;">
+                <Separator styleClass="sidebar-separator" style="-fx-opacity: 0.4;"/>
+                <Label fx:id="clockLabel" text="00:00:00" styleClass="sidebar-clock"
+                       style="-fx-padding: 6 0 0 0;"/>
+                <Button fx:id="sidebarToggleBtn" text="← Collapse"
+                        styleClass="toggle-btn" maxWidth="Infinity"
+                        onAction="#onToggleSidebar"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ═══════════════════════  CONTENT AREA  ═════════════════════════════ -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

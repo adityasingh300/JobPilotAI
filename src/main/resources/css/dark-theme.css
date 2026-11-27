@@ -1,0 +1,12 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   JobPilotAI — dark-theme.css  (JavaFX-compatible)
+   Minimal overrides since base.css already targets the dark palette.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.root {
+    -fx-background-color: #0F172A;
+    -fx-base: #1E293B;
+    -fx-control-inner-background: #1E293B;
+    -fx-accent: #3B82F6;
+    -fx-focus-color: #3B82F6;
+    -fx-faint-focus-color: #3B82F619;
+}

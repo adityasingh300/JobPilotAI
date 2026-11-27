@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.jobpilotai.controller.AboutController"
+      styleClass="page-root" alignment="CENTER">
+    <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+    <VBox styleClass="about-card" alignment="CENTER" spacing="18" maxWidth="540">
+
+        <!-- Logo -->
+        <ImageView fitWidth="80" fitHeight="80" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/icon.png"/></image>
+        </ImageView>
+
+        <VBox alignment="CENTER" spacing="6">
+            <Label fx:id="versionLabel" text="JobPilotAI v1.0.0" styleClass="about-title"/>
+            <Label text="Enterprise Job Application Tracker" styleClass="about-subtitle"/>
+            <Label text="Windows 10 / 11 · Java 21 · JavaFX" styleClass="about-subtitle"
+                   style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
+        </VBox>
+
+        <Separator style="-fx-opacity: 0.5;"/>
+
+        <HBox alignment="CENTER" spacing="8">
+            <Label text="🛠" style="-fx-font-size: 14px;"/>
+            <Label text="Java 21 + JavaFX 21 + SQLite + Apache POI + Maven"
+                   styleClass="about-tech" style="-fx-font-size: 12px;"/>
+        </HBox>
+
+        <Separator style="-fx-opacity: 0.5;"/>
+
+        <VBox alignment="CENTER" spacing="8">
+            <Label fx:id="authorLabel" text="Built by Aditya Kumar" styleClass="about-author"/>
+            <HBox alignment="CENTER" spacing="8">
+                <Hyperlink fx:id="githubLink" text="View on GitHub →" styleClass="about-link"/>
+            </HBox>
+        </VBox>
+
+        <Separator style="-fx-opacity: 0.5;"/>
+
+        <!-- Tech badges -->
+        <HBox alignment="CENTER" spacing="8" style="-fx-padding: 4 0;">
+            <Label text="Java 21"    styleClass="tech-badge"/>
+            <Label text="JavaFX 21"  styleClass="tech-badge"/>
+            <Label text="SQLite"     styleClass="tech-badge"/>
+            <Label text="POI 5.x"   styleClass="tech-badge"/>
+            <Label text="Maven"      styleClass="tech-badge"/>
+        </HBox>
+
+        <Label text="© 2026 Aditya Kumar — MIT License" styleClass="about-copyright"/>
+
+    </VBox>
+
+</VBox>
